@@ -159,7 +159,7 @@ input.search{border:1px solid var(--line);background:var(--surface);border-radiu
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 #scanRoot{display:flex;flex-direction:column;gap:14px}.gross{min-height:60px;font-size:1.1rem;flex:1 1 150px;display:grid;place-items:center;text-align:center;white-space:normal}.foto{position:relative;cursor:pointer}.foto input{position:absolute;opacity:0;width:1px;height:1px}.foto:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .modus{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modus button{min-height:60px;border-radius:8px;border:2px solid var(--line);background:var(--surface);font-weight:600;font-size:1.05rem;cursor:pointer}.modus button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--surface)}.modus button[data-m=minus][aria-pressed=true]{background:var(--info);border-color:var(--info)}
-#kam video{display:block;width:100%;max-height:44vh;object-fit:cover;border-radius:8px;background:#000}
+#scF{position:fixed;inset:0;z-index:50;background:rgba(10,20,28,.6);display:grid;align-items:end;justify-items:center}.mf{background:var(--surface);width:100%;max-width:480px;max-height:100dvh;overflow:auto;box-sizing:border-box;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px}.mf-r{font-weight:700;color:var(--ok)}.mf.retour .mf-r{color:var(--info)}.mf h2{font-size:1.25rem;margin:0}.mf-z{font-size:2.8rem;font-weight:700;text-align:center;background:var(--ok-bg);border-radius:10px;padding:6px;line-height:1.2}.mf.retour .mf-z{background:var(--info-bg)}.mf-z small{font-size:1.1rem;font-weight:400}.mf-t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mf-t button{min-height:58px;font-size:1.6rem;border:1px solid var(--line);border-radius:10px;background:var(--bg,var(--surface));color:var(--ink);cursor:pointer;touch-action:manipulation}.mf-t button:active{background:var(--line)}.mf-k{display:grid;grid-template-columns:1fr 2fr;gap:8px}#kam{display:grid;gap:10px}#kamH{text-align:center;font-weight:600;margin:0}#kam video{display:block;width:100%;max-height:44vh;object-fit:cover;border-radius:8px;background:#000}
 .letzt{background:var(--ok-bg);border-radius:8px;padding:16px}.letzt.retour{background:var(--info-bg)}.letzt h2{font-size:1.45rem}.step{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:8px;margin-block:12px;max-width:420px}.step button,.step input{min-height:60px;font-size:1.7rem;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--surface)}.letzt .btn{min-height:44px}
 .bsts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}.bst{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;cursor:pointer;min-height:64px}.bst b,.bst .small{grid-column:1/-1}.bst b{font-size:1.1rem}.bst:hover{border-color:var(--accent)}.bst.zeile{border-width:0 0 1px;border-radius:0;padding:10px 0;min-height:52px}
 .bz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 0;cursor:pointer;min-height:52px}.check.bz{grid-template-columns:24px minmax(0,1fr) auto}.bz .r{font-size:1.05rem}.leer{color:var(--bad)}
@@ -175,7 +175,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.top{display:conten
 
 </head><body>
 <header class="top"><div class="top-in">
-  <div class="brand"><b>Lager</b><small style="color:var(--muted);font-weight:400">Version 3</small></div>
+  <div class="brand"><b>Lager</b><small style="color:var(--muted);font-weight:400">Version 4</small></div>
   <nav class="tabs" id="tabs"></nav>
 </div></header>
 <main id="app"><div class="panel"><p class="muted">Daten werden geladen …</p></div></main>
@@ -1739,13 +1739,13 @@ const kName = l => S.kunden.find(k => k.id === l.kundeId)?.name || '';
 /* ---- Scannen ---- */
 const LA = {id:'LAGER', name:'Lieferung ins Lager'};
 const aktL = () => S.view.id === 'LAGER' ? LA : S.listen.find(l => l.id === S.view.id);
-function scanAuf(id){ S.view.tab = 'scan'; S.view.id = id; S.view.back = id === 'LAGER' ? 'eingang' : 'baustellen'; S.modus = 'plus'; S.letzt = null; S.edit = null; S.confirm = null; S.draft = null; S.msg = null; if (id !== 'LAGER') lsS('baustelle', id); app.innerHTML = ''; render(); window.scrollTo(0,0); }
+function scanAuf(id){ S.view.tab = 'scan'; S.view.id = id; S.view.back = id === 'LAGER' ? 'eingang' : 'baustellen'; S.modus = 'plus'; S.letzt = null; S.frage = null; S.edit = null; S.confirm = null; S.draft = null; S.msg = null; if (id !== 'LAGER') lsS('baustelle', id); app.innerHTML = ''; render(); window.scrollTo(0,0); }
 function vScan(){
   const lief = S.view.id === 'LAGER';
   return `<div id="scanRoot" data-id="${esc(S.view.id)}"><div><button class="link" data-action="tab" data-tab="${lief?'eingang':'baustellen'}">← ${lief?'Lieferung':'Baustellen'}</button></div><h1 id="scT"></h1><div id="scN"></div>
   ${lief ? '' : `<div class="modus" role="group" aria-label="Richtung"><button data-action="modus" data-m="plus">+ Auf die Baustelle</button><button data-action="modus" data-m="minus">− Retour ins Lager</button></div>`}
   <div class="row"><button class="btn primary gross" data-action="kamera" id="kamB">Kamera starten</button><label class="btn gross foto">Code fotografieren<input type="file" id="scFoto" accept="image/*" capture="environment"></label></div>
-  <div id="kam" hidden><video id="kamV" playsinline muted></video></div><div id="scL"></div>
+  <div id="kam" hidden><video id="kamV" playsinline muted></video><p id="kamH" role="status"></p></div><div id="scF" hidden></div><div id="scL"></div>
   <input class="search" id="scQ" type="search" autocomplete="off" style="width:100%" placeholder="Ohne Etikett: Name, Nummer oder Code" aria-label="Artikel suchen"><div id="scE"></div>
   <div id="scP"></div></div>`;
 }
@@ -1770,11 +1770,11 @@ function bucheScan(a, m = 1){
   const l = aktL(); if (!l) return; if (l.status === 'fertig') { ton(0); return toast('Diese Baustelle ist abgeschlossen.'); }
   const s = S.view.id !== 'LAGER' && S.modus === 'minus' ? -1 : 1;
   if (s < 0) { const da = summe(l).find(o => o.k === (a.id || eKey(a)))?.m || 0; if (da < m) toast(`Achtung: Auf der Baustelle sind nur ${zahl(da)} ${a.eh} gebucht.`); }
-  S.letzt = {i: uid('e'), l: S.view.id, a: art(a), m, s, z: Date.now(), tag: today()}; document.activeElement?.blur?.(); schreibEintrag(S.letzt); ton(1); navigator.vibrate?.(60); scanZeig();
+  S.letzt = {i: uid('e'), l: S.view.id, a: art(a), m, s, z: Date.now(), tag: today()}; document.activeElement?.blur?.(); schreibEintrag(S.letzt); scanZeig();
 }
 let actx; function ton(ok){ try { actx = actx || new (window.AudioContext||window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = ok ? 1100 : 260; g.gain.value = .15; o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + (ok ? .09 : .35)); } catch(e){} }
 const codeAus = t => (/#f-([a-z0-9]{6,7})$/.exec(t) || /^([a-z0-9]{6,7})$/.exec(t))?.[1];
-function gelesen(t){ const c = codeAus(t), a = c ? lagerVon(c) : /^\d{8,14}$/.test(t) ? S.lager.find(x => x.ean === t) : null; if (a) return bucheScan(a); ton(0); toast(c || /^\d+$/.test(t) ? 'Dieser Code ist nicht im Lager angelegt.' : 'Das ist kein Etikett aus dieser App.'); }
+function gelesen(t){ const c = codeAus(t), a = c ? lagerVon(c) : /^\d{8,14}$/.test(t) ? S.lager.find(x => x.ean === t) : null; if (a) return frage(a); ton(0); toast(c || /^\d+$/.test(t) ? 'Dieser Code ist nicht im Lager angelegt.' : 'Das ist kein Etikett aus dieser App.'); }
 const lade = {}, lib = n => lade[n] = lade[n] || new Promise((ok, no) => { const e = document.createElement('script'); e.src = 'lib/'+n+'.js'; e.onload = ok; e.onerror = () => { delete lade[n]; no(new Error('laden')); }; document.head.append(e); });
 let strom = null, kT = 0;
 function kamAus(){ clearTimeout(kT); strom?.getTracks().forEach(t => t.stop()); strom = null; const k = document.getElementById('kam'); if (k) { k.hidden = true; document.getElementById('kamB').textContent = 'Kamera starten'; } }
@@ -1786,11 +1786,27 @@ async function kamAn(){
   catch(e){ return toast('Die Kamera geht hier nicht direkt. Nimm „Code fotografieren“ und prüfe, ob du der App die Kamera erlaubt hast.'); }
   const v = document.getElementById('kamV'); v.srcObject = strom; document.getElementById('kam').hidden = false; document.getElementById('kamB').textContent = 'Kamera stoppen'; await v.play().catch(()=>{});
   let det = null; try { if ('BarcodeDetector' in window) det = new BarcodeDetector({formats:['qr_code','ean_13','ean_8']}); } catch(e){} if (!det) await lib('jsqr').catch(() => { toast('Der Scanner lässt sich gerade nicht laden.'); kamAus(); });
-  // Kamera bleibt an: derselbe Code zählt erst wieder, wenn er kurz aus dem Bild war
-  let alt = '', weg = 0;
-  const tick = async () => { if (!strom) return; let t = ''; try { if (v.videoWidth) { if (det) t = (await det.detect(v))[0]?.rawValue || ''; else { const k = Math.min(1, 800/v.videoWidth); t = lies(v, Math.round(v.videoWidth*k), Math.round(v.videoHeight*k)) || ''; } } } catch(e){ if (det) { det = null; await lib('jsqr').catch(()=>{}); } }
-    if (t && t !== alt) { alt = t; weg = 0; gelesen(t); } else if (!t && alt && ++weg > 9) alt = ''; else if (t) weg = 0; if (strom) kT = setTimeout(tick, 120); }; tick();
+  // Ein Code zählt erst, wenn er 0,6 Sekunden ruhig im Bild ist. Dann geht das Mengenfenster auf und der Scanner wartet.
+  // Derselbe Code zählt erst wieder, wenn er mindestens 1,5 Sekunden aus dem Bild war.
+  let alt = '', altZ = 0, neu = '', seit = 0, gesehn = 0, sperre = 0, stand = false; const RUHE = 600, hin = t => { const e = document.getElementById('kamH'); if (e && e.textContent !== t) e.textContent = t; };
+  const tick = async () => { if (!strom) return;
+    if (S.frage) { if (!stand) { stand = true; v.pause(); } kT = setTimeout(tick, 150); return; } if (stand) { stand = false; neu = ''; altZ = Date.now(); sperre = Date.now() + 800; v.play().catch(() => {}); }
+    let t = ''; try { if (v.videoWidth) { if (det) t = (await det.detect(v))[0]?.rawValue || ''; else { const k = Math.min(1, 800/v.videoWidth); t = lies(v, Math.round(v.videoWidth*k), Math.round(v.videoHeight*k)) || ''; } } } catch(e){ if (det) { det = null; await lib('jsqr').catch(()=>{}); } }
+    if (!strom) return; const z = Date.now();
+    if (t && t === alt) altZ = z; else if (alt && z - altZ > 1500) alt = '';
+    if (z < sperre) neu = '';
+    else if (t && t !== alt) { if (t !== neu) { neu = t; seit = z; } gesehn = z; hin('Ruhig halten …'); if (z - seit >= RUHE) { alt = t; altZ = z; neu = ''; sperre = z + 1500; gelesen(t); } }
+    else { if (neu && z - gesehn > 400) neu = ''; if (!neu) hin(t ? 'Schon erfasst. Nächsten Code ins Bild halten.' : 'Code ruhig ins Bild halten'); }
+    if (strom) kT = setTimeout(tick, 120); }; tick();
 }
+/* ---- Mengenfenster: gebucht wird erst beim Bestätigen ---- */
+function frage(a){ const l = aktL(); if (!l || S.frage) return; if (l.status === 'fertig') { ton(0); return toast('Diese Baustelle ist abgeschlossen.'); } S.frage = {a, t:'1', neu:true}; document.activeElement?.blur?.(); document.getElementById('toast').hidden = true; ton(1); try { navigator.vibrate?.(60); } catch(e){} frageZeig(); }
+function frageZeig(){ const f = document.getElementById('scF'), q = S.frage; if (!f) return; f.hidden = !q; if (!q) { f.innerHTML = ''; return; } const l = aktL(), a = q.a, lief = l === LA, minus = !lief && S.modus === 'minus', da = lief ? 0 : summe(l).find(o => o.k === (a.id || eKey(a)))?.m || 0;
+  f.innerHTML = `<div class="mf ${minus ? 'retour' : ''}" role="dialog" aria-modal="true" aria-label="Menge eingeben"><div class="mf-r">${lief ? '+ Lieferung ins Lager' : minus ? '− Retour ins Lager' : '+ Auf die Baustelle'}</div><h2>${esc(a.txt)}</h2><div class="small">Im Lager: <b>${zahl(bestaende()[a.id])} ${esc(a.eh)}</b>${lief ? '' : ` · Auf der Baustelle: <b>${zahl(da)}</b>`}</div><output class="mf-z num" id="mfZ">${esc(q.t || '0')} <small>${esc(a.eh)}</small></output>
+  <div class="mf-t">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(t => `<button data-action="taste" data-t="${t}" ${t === '⌫' ? 'aria-label="Löschen"' : ''}>${t}</button>`).join('')}</div><div class="mf-k"><button class="btn gross" data-action="frageZu">Abbrechen</button><button class="btn primary gross" data-action="frageOk">Buchen</button></div></div>`; f.querySelector('[data-action=frageOk]').focus({preventScroll:true}); }
+function taste(t){ const q = S.frage; if (!q) return; if (t === '⌫') q.t = q.neu ? '' : q.t.slice(0,-1); else { if (q.neu) q.t = ''; if (t === ',') { if (!q.t.includes(',')) q.t = (q.t || '0') + ','; } else if (q.t.replace(/^.*,/, m => m.length > 3 ? '#######' : '').length < 6) q.t = (q.t === '0' ? '' : q.t) + t; } q.neu = false; document.getElementById('mfZ').firstChild.nodeValue = (q.t || '0') + ' '; }
+function frageOk(){ const q = S.frage, m = parseNum(q.t); if (!(m > 0)) return toast('Bitte eine Menge eingeben.'); S.frage = null; frageZeig(); toast(`${zahl(m)} ${q.a.eh} ${S.view.id !== 'LAGER' && S.modus === 'minus' ? 'retour ' : ''}gebucht`); bucheScan(q.a, m); }
+document.addEventListener('keydown', e => { if (!S.frage) return; if (/^\d$/.test(e.key)) taste(e.key); else if (e.key === ',' || e.key === '.') taste(','); else if (e.key === 'Backspace') taste('⌫'); else if (e.key === 'Escape') A.frageZu(); else if (e.key === 'Enter') frageOk(); else return; e.preventDefault(); });
 async function fotoLesen(f){ toast('Code wird gelesen …'); try { await lib('jsqr'); const u = URL.createObjectURL(f), i = new Image(); i.src = u; await i.decode(); let t = ''; for (const z of [1000,600,1600,2200]) { const k = Math.min(1, z/Math.max(i.naturalWidth,i.naturalHeight)); t = lies(i, Math.round(i.naturalWidth*k), Math.round(i.naturalHeight*k)); if (t || k === 1) break; } URL.revokeObjectURL(u); if (t) { document.getElementById('toast').hidden = true; gelesen(t); } else toast('Kein Code erkannt. Geh näher heran und halte das Handy ruhig.'); } catch(e){ toast('Das Foto lässt sich nicht lesen.'); } }
 const suchLager = (q, n = 20) => { const tk = q.trim().toLowerCase().split(/\s+/).filter(Boolean); return tk.length ? S.lager.filter(a => { const t = `${a.nr} ${a.txt} ${a.ean||''} ${a.id} ${a.lief}`.toLowerCase(); return tk.every(k => t.includes(k)); }).slice(0, n) : []; };
 
@@ -1872,10 +1888,10 @@ Object.assign(A, {
   baustelle: el => scanAuf(el.dataset.id), liefScan: () => scanAuf('LAGER'),
   ausAngebot: el => guard(async () => { const b = S.belege.find(x => x.id === el.dataset.id); await neueListe({name: b.betreff || b.kunde?.name || b.nummer, kundeId:b.kundeId, angebotId:b.id}); }),
   ausKunde: el => guard(async () => { const k = S.kunden.find(x => x.id === el.dataset.id); await neueListe({name:k.name, kundeId:k.id}); }),
-  modus: el => { S.modus = el.dataset.m; scanZeig(); }, kamera: () => { ton(1); kamAn(); },
+  modus: el => { S.modus = el.dataset.m; scanZeig(); }, kamera: () => { ton(1); kamAn(); }, taste: el => taste(el.dataset.t), frageOk: () => frageOk(), frageZu: () => { S.frage = null; frageZeig(); toast('Nicht gebucht'); },
   stufe: el => { const le = S.letzt, d = +el.dataset.d; le.m = Math.max(0, Math.round(((d >= 5 && le.m === 1 && !le.g ? 0 : le.m) + d)*1000)/1000); le.g = 1; schreibEintrag(le); scanZeig(); },
   scanWeg: () => { S.letzt.m = 0; schreibEintrag(S.letzt); S.letzt = null; scanZeig(); toast('Eintrag gelöscht'); },
-  treffer: el => { const a = lagerVon(el.dataset.id); document.getElementById('scQ').value = ''; document.getElementById('scE').innerHTML = ''; bucheScan(a); },
+  treffer: el => { const a = lagerVon(el.dataset.id); document.getElementById('scQ').value = ''; document.getElementById('scE').innerHTML = ''; frage(a); },
   handArt: () => { S.hand = !S.hand; scanZeig(); document.getElementById('hT')?.focus(); },
   handOk: () => { const g = i => document.getElementById(i).value.trim(), m = rMenge(g('hM')); if (!g('hT') || !m) return toast('Bitte Bezeichnung und Menge eingeben.'); const a = {txt:g('hT'), eh:g('hE')||'Stk', ek: g('hP') ? parseNum(g('hP')) : null, nr:''}; S.hand = false; bucheScan(a, m); },
   listeFertig: () => guard(async () => { const l = aktL(); await listeAend(l.id, {status: l.status === 'fertig' ? 'offen' : 'fertig'}); toast(l.status === 'fertig' ? 'Wieder geöffnet' : 'Baustelle abgeschlossen'); }),
@@ -1905,7 +1921,7 @@ Object.assign(A, {
   impDatenOk: () => guard(async () => { const d = S.pendingImport; S.confirm = null; S.pendingImport = null; const a = []; for (const c of ['kunden','artikel','belege','bausteine','vorlagen']) for (const o of (d[c]||[])) if (o?.id) a.push([c, o]); if (d.firma && Object.keys(d.firma).length) { await saveFirma(d.firma); S.firma = clone(d.firma); } const ok = await viele(a, 'Daten übernehmen', x => put(x[0], x[1])); S.edit = {col:'firma', data:Object.assign({}, DEF, clone(S.firma))}; S.msg = {type: ok?'ok':'err', html: ok ? 'Daten übernommen. Die Nummern laufen dort weiter, wo du aufgehört hast. Verwende ab jetzt nur noch diese App für Rechnungen.' : 'Nicht alles wurde übernommen. Bitte noch einmal versuchen.'}; render(); }),
   addLager: el => { const a = lagerVon(el.dataset.id); S.draft.positionen.push(belegPos({...a, c:a.id}, 1)); render(); scheduleSave(); const m = app.querySelectorAll('input[data-pf="menge"]'); m[m.length-1]?.focus(); m[m.length-1]?.select(); },
 });
-const goAlt = go; go = async tab => { kamAus(); S.mehr = 100; S.hand = false; if (tab !== 'eingang' || !S.ein?.pos) S.ein = null; await goAlt(tab); };
+const goAlt = go; go = async tab => { kamAus(); S.frage = null; S.mehr = 100; S.hand = false; if (tab !== 'eingang' || !S.ein?.pos) S.ein = null; await goAlt(tab); };
 const ausstAlt = A.ausstellen; A.ausstellen = el => { if (!S.firma.startRechnung && !S.belege.some(b => b.typ === 'rechnung' && b.nummer && !b.beispiel)) { S.msg = {type:'err', html:'Trag zuerst unter „Einstellungen“ deine nächste Rechnungsnummer ein oder übernimm die Daten aus deiner bisherigen Faktura. Sonst werden Nummern doppelt vergeben.'}; return render(); } return ausstAlt(el); };
 app.addEventListener('input', e => { const t = e.target;
   if (t.id === 'scQ') { const L = suchLager(t.value), b = bestaende(); document.getElementById('scE').innerHTML = L.map(a => `<button class="bz" data-action="treffer" data-id="${a.id}"><span><b>${esc(a.txt)}</b><br><span class="muted small">${esc(a.nr)}</span></span><span class="num">${zahl(b[a.id])} ${esc(a.eh)}</span></button>`).join('') || (t.value.trim() ? '<p class="muted">Nichts gefunden.</p>' : ''); }
@@ -1921,7 +1937,7 @@ app.addEventListener('change', e => { const t = e.target;
   if (t.dataset.ei) { const p = S.ein.pos[+t.dataset.ei], f = t.dataset.ef; if (f === 'an') p.an = t.checked; else if (f === 'c') p.c = t.value; else { const m = rMenge(t.value); if (m == null) { t.value = zahl(p.menge); return toast('Diese Menge verstehe ich nicht.'); } p.menge = m; } } });
 app.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.id === 'scM' || e.target.dataset?.sm != null)) e.target.blur(); if (e.key === 'Enter' && e.target.id === 'scQ') { const b = app.querySelectorAll('#scE button'); if (b.length === 1) b[0].click(); } });
 // Etikett mit der normalen Handykamera geöffnet: …#f-code
-let sprungOk = false, ersterSprung = true; function sprung(){ const c = codeAus(location.hash); if (!c || !S.loaded.lager || !S.loaded.listen) return; if (sprungOk === location.hash) return; sprungOk = location.hash; try { history.replaceState(null, '', location.pathname + location.search); } catch(e){} if (ersterSprung) { ersterSprung = false; if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload') return; } const a = lagerVon(c); if (!a) return toast('Dieser Code ist nicht im Lager angelegt.'); const l = S.listen.find(x => x.id === (S.view.tab === 'scan' ? S.view.id : lsG('baustelle','')) && x.status !== 'fertig'); if (l) { if (S.view.tab !== 'scan') scanAuf(l.id); bucheScan(a); } else { S.view.tab = 'bestand'; S.edit = {col:'lager', data:clone(a)}; render(); } }
+let sprungOk = false, ersterSprung = true; function sprung(){ const c = codeAus(location.hash); if (!c || !S.loaded.lager || !S.loaded.listen) return; if (sprungOk === location.hash) return; sprungOk = location.hash; try { history.replaceState(null, '', location.pathname + location.search); } catch(e){} if (ersterSprung) { ersterSprung = false; if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload') return; } const a = lagerVon(c); if (!a) return toast('Dieser Code ist nicht im Lager angelegt.'); const l = S.listen.find(x => x.id === (S.view.tab === 'scan' ? S.view.id : lsG('baustelle','')) && x.status !== 'fertig'); if (l) { if (S.view.tab !== 'scan') scanAuf(l.id); frage(a); } else { S.view.tab = 'bestand'; S.edit = {col:'lager', data:clone(a)}; render(); } }
 addEventListener('hashchange', () => { if (!location.hash) return; sprungOk = false; ersterSprung = false; sprung(); });
 
 /* ---------- Start ---------- */

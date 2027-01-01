@@ -175,7 +175,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.top{display:conten
 
 </head><body>
 <header class="top"><div class="top-in">
-  <div class="brand"><b>Lager</b><small style="color:var(--muted);font-weight:400">Version 7</small></div>
+  <div class="brand"><b>Lager</b><small style="color:var(--muted);font-weight:400">Version 8</small></div>
   <nav class="tabs" id="tabs"></nav>
 </div></header>
 <main id="app"><div class="panel"><p class="muted">Daten werden geladen …</p></div></main>
@@ -1828,7 +1828,7 @@ function vVorl(){
   if (!g[1]) return kopf + '<div class="panel"><p>Diese Vorlage ist noch leer.</p></div>';
   const d = g[1].find(x => x[0] === S.view.dn) || g[1][0], E = vEnt(), best = bestaende(), sum = new Map(summe(l).map(o => [o.k, o.m])), nm = new Map(S.lager.map(a => [nrN(a.nr), a])); S.view.dn = d[0];
   return kopf + `<div class="dn" role="group" aria-label="Größe">${g[1].map(x => `<button data-action="vDn" data-dn="${x[0]}" aria-pressed="${x === d}">${x[0]}</button>`).join('')}</div>
-  <div class="vz vk"><span>Bezeichnung</span><span>Verbrauch</span><span>Retour</span></div><div>${d[1].map(p => { const a = vArt(p, nm), k = vKey(d[0], p[0]), e = E[k] || {}, da = a ? sum.get(a.id) || 0 : 0; return `<div class="vz"><span><b>${esc(p[1]).replace('Übergangsversch','Übergangs&shy;versch').replace('Winkelüber','Winkel&shy;über')}</b><br><span class="muted small">${a ? `Lager ${zahl(best[a.id])}${a.eh === 'Stk' ? '' : ' ' + esc(a.eh)}` : 'nicht im Lager'}${(a ? a.eh : p[4]) === 'lfm' ? ' · <b>in Metern</b>' : ''}${da ? ` · <b class="da">gebucht ${zahl(da)}</b>` : ''}</span></span><input inputmode="decimal" autocomplete="off" enterkeyhint="next" data-vk="${esc(k)}" data-vf="v" value="${esc(e.v||'')}" aria-label="Verbrauch ${esc(p[1])}"><input class="re" inputmode="decimal" autocomplete="off" enterkeyhint="next" data-vk="${esc(k)}" data-vf="r" value="${esc(e.r||'')}" aria-label="Retour ${esc(p[1])}"></div>`; }).join('')}</div>
+  <div class="vz vk"><span>Bezeichnung</span><span>Verbrauch</span><span>Retour</span></div><div>${d[1].map(p => { const a = vArt(p, nm), k = vKey(d[0], p[0]), e = E[k] || {}, da = a ? sum.get(a.id) || 0 : 0; return `<div class="vz"><span><b>${esc(p[1]).replace('Übergangsversch','Übergangs&shy;versch').replace('Winkelüber','Winkel&shy;über')}</b><br><span class="muted small">${a ? `Lager ${zahl(best[a.id])}${a.eh === 'Stk' ? '' : ' ' + esc(a.eh)}` : 'Lager 0'}${(a ? a.eh : p[4]) === 'lfm' ? ' · <b>in Metern</b>' : ''}${da ? ` · <b class="da">gebucht ${zahl(da)}</b>` : ''}</span></span><input inputmode="decimal" autocomplete="off" enterkeyhint="next" data-vk="${esc(k)}" data-vf="v" value="${esc(e.v||'')}" aria-label="Verbrauch ${esc(p[1])}"><input class="re" inputmode="decimal" autocomplete="off" enterkeyhint="next" data-vk="${esc(k)}" data-vf="r" value="${esc(e.r||'')}" aria-label="Retour ${esc(p[1])}"></div>`; }).join('')}</div>
   <div class="vb"><button class="btn primary gross" id="vB" data-action="vBuchen">Mengen eintragen</button></div>`;
 }
 async function vBuchen(){

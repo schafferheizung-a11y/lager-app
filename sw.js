@@ -1,4 +1,4 @@
-const N = 'lager-03a865e5', F = ["./", "app.webmanifest", "icon-192.png", "icon-180.png", "lib/autotable.js", "lib/jspdf.js", "lib/jsqr.js", "lib/pdf.js", "lib/pdf.worker.js", "lib/qrcode.js"];
+const N = 'lager-56350984', F = ["./", "app.webmanifest", "icon-192.png", "icon-180.png", "lib/autotable.js", "lib/jspdf.js", "lib/jsqr.js", "lib/pdf.js", "lib/pdf.worker.js", "lib/qrcode.js"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(N).then(c => c.addAll(F.map(f => new Request(f, {cache:'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('lager-') && x !== N).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return; const k = e.request.mode === 'navigate' ? './' : e.request; e.respondWith(caches.open(N).then(c => c.match(k)).then(r => r || fetch(e.request))); });

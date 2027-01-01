@@ -175,7 +175,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.top{display:conten
 
 </head><body>
 <header class="top"><div class="top-in">
-  <div class="brand"><b>Lager</b><small style="color:var(--muted);font-weight:400">Version 10</small></div>
+  <div class="brand"><b>Lager</b><small style="color:var(--muted);font-weight:400">Version 11</small></div>
   <nav class="tabs" id="tabs"></nav>
 </div></header>
 <main id="app"><div class="panel"><p class="muted">Daten werden geladen …</p></div></main>
@@ -1953,7 +1953,7 @@ Object.assign(A, {
     S.msg = {type: mi.length ? 'warn' : 'ok', html: `${ps.length} Artikel aus „${esc(l.name)}“ übernommen. Ergänze die Arbeitszeit und prüfe den Beleg.` + (mi.length ? `<br>${mi.length} Artikel kamen nach der letzten Rechnung retour: ${mi.map(o => `${zahl(-o.rest)} ${esc(o.eh)} ${esc(o.txt)}`).join(', ')}. Schreib sie dem Kunden gut.` : '')}; render(); }),
   listePdf: () => guard(async () => { if (S.aus.length) return toast('Warte kurz: Es sind noch Einträge zu senden.');
     const l = aktL(), mitEk = document.getElementById('pdfEk').checked, os = summe(l).filter(o => o.m).reverse(), D = new jspdf.jsPDF({unit:'mm',format:'a4'}), g = o => r2(o.m*(vkVon(o)||0)), e = o => r2(o.m*(o.ek||0)), sum = f => r2(os.reduce((s,o) => s+f(o),0)), ohne = os.filter(o => vkVon(o) == null).length;
-    const daten = {art:'material-1', name:l.name, datum:today(), zeit:Date.now(), positionen: os.map(o => ({text:o.txt, menge:o.m, einheit:o.eh||'Stk', vk:vkVon(o), ...(o.nr ? {artnr:o.nr} : {}), ...(o.lief ? {lief:o.lief} : {}), ...(mitEk && o.ek != null ? {ek:o.ek} : {}), ...(mitEk && o.liste != null ? {liste:o.liste} : {})}))};
+    const daten = {art:'material-1', name:l.name, lid:l.id, datum:today(), zeit:Date.now(), positionen: os.map(o => ({k:o.k, text:o.txt, menge:o.m, einheit:o.eh||'Stk', vk:vkVon(o), ...(o.nr ? {artnr:o.nr} : {}), ...(o.lief ? {lief:o.lief} : {}), ...(mitEk && o.ek != null ? {ek:o.ek} : {}), ...(mitEk && o.liste != null ? {liste:o.liste} : {})}))};
     D.setProperties({title:P('Materialliste '+l.name), keywords:'LAGER1:'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(daten))))+':ENDE'});
     D.setFont('helvetica','bold'); D.setFontSize(16); D.text(D.splitTextToSize(P('Materialliste ' + l.name), 180).slice(0,2), 14, 18); D.setFont('helvetica','normal'); D.setFontSize(10); D.text(P(`Stand ${fdate(today())} · Preise netto in Euro`), 14, 32);
     D.autoTable({startY:37, margin:{left:14,right:14}, head:[['Nummer','Artikel','Menge','Einheit',...(mitEk?['EK']:[]),'VK','Gesamt VK']], body:os.map(o => [P(o.nr||''), P(o.txt + (o.so ? ' (Sonderbestellung)' : '')), zahl(o.m), P(o.eh), ...(mitEk ? [o.ek == null ? '-' : fp(o.ek)] : []), vkVon(o) == null ? '-' : fp(vkVon(o)), fp(g(o))]), foot:[['','Summe Verkauf netto','','',...(mitEk?['']:[]),'',fp(sum(g))], ...(mitEk ? [['','Summe Einkauf netto','','','','',fp(sum(e))]] : [])], styles:{fontSize:9}, headStyles:{fillColor:[60,60,60]}, footStyles:{fillColor:[235,235,235],textColor:0}, columnStyles:Object.fromEntries([[0,{cellWidth:26}],[2,{halign:'right',fontStyle:'bold'}],...(mitEk?[4,5,6]:[4,5]).map(i => [i,{halign:'right',cellWidth:'wrap'}])]), didParseCell:x => { if (x.section !== 'body' && (x.column.index === 2 || x.column.index > 3)) x.cell.styles.halign = 'right'; }, showFoot:'lastPage'});
